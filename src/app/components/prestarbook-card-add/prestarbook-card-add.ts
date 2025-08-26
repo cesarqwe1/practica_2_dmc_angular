@@ -99,14 +99,14 @@ export class PrestarbookCardAdd implements OnInit {
   addPrestar(): string {
     console.log('Adding prestamo:', this.crudPrestarForm.value);
     const rs = this.PrestarService.addPrestamo(this.idLibro?.value, this.idUsuario?.value, this.fechaDevolucion?.value);
-    if (rs === 'ok') this.mensajeExito = 'Prestamo agregado con éxito';
+    if (rs === 'ok') this.mensajeExito = 'Prestamo agregado con éxito.';
     else this.mensajeError = rs;
     return rs;
   }
 
   editPrestar() {
     const rs = this.PrestarService.editPrestamo(Number(this.prestarID), this.idLibro?.value, this.idUsuario?.value, this.fechaDevolucion?.value);
-    if (rs === 'ok') this.mensajeExito = 'Prestamo editado con éxito';
+    if (rs === 'ok') this.mensajeExito = 'Prestamo editado con éxito.';
     else this.mensajeError = rs;
   }
 
