@@ -1,0 +1,35 @@
+<br>
+<h2 class="text-center">Historial de Préstamos de {{ historial[0].idUsuario.nombre }} {{ historial[0].idUsuario.apellido }}</h2>
+<div class="products-grid">
+    <div *ngFor="let historial of historial">
+
+        <div class="product-card"> <!-- [class.out-of-stock]="!product.inStock" -->
+
+            <div class="card-header">
+                <span class="category-badge" [style.color]="historial.fechaDevolucion | statusRefundColor">
+                    {{ historial.fechaDevolucion | statusRefund }} </span>
+                <!-- <span class="stock-status" > {{ prestar.fechaDevolucion | statusRefund }} </span> -->
+            </div>
+
+            <div class="card-body">
+                <h3 class="product-name">Libro: {{historial.idLibro.titulo}} </h3>
+                <span class="product-description">Autor: {{historial.idLibro.autor}}</span>
+                <span class="product-description">ISBN: {{historial.idLibro.ISBN}}</span>
+                <br>
+                <!-- <h3 class="product-name" >Cliente: {{prestar.idUsuario.nombre}} {{prestar.idUsuario.apellido}} </h3>
+        <span class="product-description">Email: {{prestar.idUsuario.email}}</span>
+        <span class="product-description">DNI: {{prestar.idUsuario.dni}}</span>
+        <br> -->
+                <div class="product-info">
+                    <h3 class="product-name">Informacion Devolucion:</h3>
+                    <span class="product-description">Fecha Devolucion: {{historial.fechaDevolucion |
+                        date:'dd/MM/yyyy'}}</span>
+                    <span class="product-description">Dias restantes: {{ historial.fechaDevolucion | diasRestantes
+                        }}</span>
+                    <span class="product-description">Multa Retraso: {{ historial.fechaDevolucion | diasRetraso
+                        }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

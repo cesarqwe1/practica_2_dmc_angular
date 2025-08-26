@@ -1,0 +1,63 @@
+<div class="login-container">
+    <h2>{{ textHeader }} {{ prestarID }}</h2>
+    
+    <div *ngIf="mensajeExito" class="alert alert-success">
+        {{mensajeExito}}
+    </div>
+
+    <div *ngIf="mensajeError" class="alert alert-error">
+        {{mensajeError}}
+    </div>
+
+    <form [formGroup]="crudPrestarForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+            <label for="idLibro">Libro:</label>
+            <select name="idLibro" id="idLibro" class="category-select form-control" formControlName="idLibro">
+                <option value="all" selected>Seleccione el Libro</option>
+                <option *ngFor="let libro of libros" [value]="libro.ISBN">{{ libro.titulo }}</option>
+                <!-- slice(1) omite la primera categoría que es "all" -->
+            </select>
+        </div>
+        <div *ngIf="hasErrorList('idLibro', 'selectlistnoall')" class="error-messages">
+            <span class="error">El libro es requerido.</span>
+        </div>
+        <br>
+
+        <div class="form-group">
+            <label for="idUsuario">Usuario:</label>
+            <select name="idUsuario" id="idUsuario" class="category-select form-control" formControlName="idUsuario">
+                <option value="all" selected>Seleccione el usuario</option>
+                <option *ngFor="let usuario of usuarios" [value]="usuario.dni">{{ usuario.dni }} - {{ usuario.nombre }} {{ usuario.apellido }}</option>
+                <!-- slice(1) omite la primera categoría que es "all" -->
+            </select>
+        </div>
+        <div *ngIf="hasErrorList('idUsuario', 'selectlistnoall')" class="error-messages">
+            <span class="error">El usuario es requerido.</span>
+        </div>
+        <br>
+
+        <div class="form-group">
+            <label for="fechaDevolucion">Fecha Devolución:</label>
+            <input type="date" id="idFecha" name="fechaDevolucion" formControlName="fechaDevolucion"
+                placeholder="Ingrese la fecha de devolución" [class.valid]="isFieldInvalid('fechaDevolucion')">
+        </div>
+        <div *ngIf="isFieldInvalid('fechaDevolucion')" class="error-messages">
+            <span *ngIf="hasError('fechaDevolucion','required')" class="error">La fecha de devolución es requerida.</span>
+        </div>
+
+
+        <button type="submit" [disabled]="crudPrestarForm.invalid || flag_enviado" class="btn-submit">
+            {{flag_enviado ? 'Procesando...' : 'Guardar datos'}}
+
+        </button>
+        
+        <div class="row">
+            <br>
+            <button type="button" (click)="volver()" class="btn btn-danger" id="btnVolver">Volver</button>
+        </div>
+        
+    </form>
+
+    
+</div>

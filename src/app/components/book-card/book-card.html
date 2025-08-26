@@ -1,0 +1,46 @@
+<div class="product-card">  <!-- [class.out-of-stock]="!product.inStock" -->
+
+    <div class="card-header" >
+        <span class="category-badge" >{{ book.genero }}</span>
+        <span class="stock-status" > {{ book.disponibilidad | availableBook }} </span>
+    </div>
+
+    <div class="card-body" >
+        <h3 class="product-name" > {{book.titulo}} </h3>
+        <p class="product-description">Autor: {{book.autor}}</p>
+
+        <!-- <div class="price-section">
+            <div *ngIf="product.showDiscount && product.discountPercent > 0; else normalPrice" >
+                <p class="original-price">{{product.price | currency:'USD'}}</p>
+                <p class="discounted-price">
+                    {{ product.price | discount:product.discountPercent | currency:'USD' }}
+                    <span class="discount-badge" >-{{product.discountPercent}}%</span>
+                </p>
+            </div>
+            <ng-template #normalPrice>
+                <p class="price">{{product.price | currency:'USD'}}</p>
+            </ng-template>
+        </div> -->
+
+        <div class="product-info">
+            <small class="created-date">Agregado: {{ book.fechaPublicacion }}</small><br>
+            <small class="created-date">ISBN: {{ book.ISBN }}</small>
+        </div>
+
+        <div class="card-actions">
+            <!-- <button
+                (click)="onViewDetails()"
+                class="btn btn-info"
+                [disabled]="!product.inStock">   
+                Ver Detalles
+            </button> -->
+            <a [routerLink]="['/books-add', book.ISBN]" class="btn btn-info">Editar</a>
+            <!-- <button
+                (click)="onEdit()"
+                class="btn btn-info"
+            >
+                Editar
+            </button> -->
+        </div>
+    </div>
+</div>

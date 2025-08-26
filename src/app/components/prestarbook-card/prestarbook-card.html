@@ -1,0 +1,42 @@
+<div class="product-card">  <!-- [class.out-of-stock]="!product.inStock" -->
+
+    <div class="card-header" >
+         <span class="category-badge" [style.color]="prestar.fechaDevolucion | statusRefundColor"> 
+            {{ prestar.fechaDevolucion | statusRefund }} </span>
+        <!-- <span class="stock-status" > {{ prestar.fechaDevolucion | statusRefund }} </span> -->
+    </div>
+
+    <div class="card-body" >
+        <h3 class="product-name" >Libro: {{prestar.idLibro.titulo}} </h3>
+        <span class="product-description">Autor: {{prestar.idLibro.autor}}</span>
+        <span class="product-description">ISBN: {{prestar.idLibro.ISBN}}</span>
+        <br>
+        <h3 class="product-name" >Cliente: {{prestar.idUsuario.nombre}} {{prestar.idUsuario.apellido}} </h3>
+        <span class="product-description">Email: {{prestar.idUsuario.email}}</span>
+        <span class="product-description">DNI: {{prestar.idUsuario.dni}}</span>
+        <br>
+        <div class="product-info">
+            <h3 class="product-name">Informacion Devolucion:</h3>
+            <span class="product-description">Fecha Devolucion: {{prestar.fechaDevolucion | date:'dd/MM/yyyy'}}</span>
+            <span class="product-description">Dias restantes: {{ prestar.fechaDevolucion | diasRestantes }}</span>
+            <span class="product-description">Multa Retraso: {{ prestar.fechaDevolucion | diasRetraso }}</span>
+        </div>
+
+        <div class="card-actions">
+            <!-- <button
+                (click)="onViewDetails()"
+                class="btn btn-info"
+                [disabled]="!product.inStock">   
+                Ver Detalles
+            </button> -->
+            <a [routerLink]="['/prestarbook-add', prestar.id]" class="btn btn-info">Renovar préstamo</a>
+             <!-- <a class="btn btn-info">Renovar préstamo</a> -->
+            <!-- <button
+                (click)="onEdit()"
+                class="btn btn-info"
+            >
+                Editar
+            </button> -->
+        </div>
+    </div>
+</div>

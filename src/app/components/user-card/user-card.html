@@ -1,0 +1,33 @@
+<div class="product-card">  <!-- [class.out-of-stock]="!product.inStock" -->
+
+    <div class="card-header" >
+        <span class="category-badge" >{{ user.tipouser }}</span>
+        <span class="stock-status" > {{ user.estadouser }} </span>
+    </div>
+
+    <div class="card-body" >
+        <h3 class="product-name" > {{user.nombre}} {{user.apellido}} </h3>
+        <p class="product-description">Email: {{user.email}}</p>
+
+        <div class="product-info">
+            <small class="created-date">Fecha Nac: {{ user.fechanac | date:'dd/MM/yyyy' }}</small><br>
+            <small class="created-date">DNI: {{ user.dni }}</small>
+        </div>
+
+        <div class="card-actions">
+            <!-- <button
+                (click)="onViewDetails()"
+                class="btn btn-info"
+                [disabled]="!product.inStock">   
+                Ver Detalles
+            </button> -->
+            <a [routerLink]="['/user-prestar-hist', user.dni]" class="btn btn-info">Historial de prestamos</a>
+            <!-- <button
+                (click)="onEdit()"
+                class="btn btn-info"
+            >
+                Editar
+            </button> -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="product-list-container">
+    <div class="filters-section">
+        <div class="">
+            <h2>Gestión de Usuarios</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar por nombre o apellido..." [(ngModel)]="searchNombre" class="form-control"
+                            (ngModelChange)="onSearchChange()">
+                    </div>
+                </div>
+            
+                <div class="col-md-6">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar por email..." [(ngModel)]="searchEmail" class="form-control"
+                            (ngModelChange)="onSearchChange()">
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="category-filter">
+                        <select name="category" id="category" class="category-select" [(ngModel)]="selectedTipoUsers"
+                            (ngModelChange)="onTipoUserChange()">
+                            <option value="all">Todos los tipos de usuario</option>
+                            <option *ngFor="let tipo of tiposUsers.slice(1)" [value]="tipo">{{ tipo }}</option>
+                            <!-- slice(1) omite la primera categoría que es "all" -->
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="status-filter">
+                        <select name="status" id="status" class="category-select" [(ngModel)]="selectedEstadoUsers"
+                            (ngModelChange)="onEstadoUserChange()">
+                            <option value="all">Todos los estados de usuario</option>
+                            <option *ngFor="let estado of estadosUsers.slice(1)" [value]="estado">{{ estado }}</option>
+                            <!-- slice(1) omite la primera categoría que es "all" -->
+                        </select>
+                    </div>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-6">
+                <button [routerLink]="['/user-add']" class="btn btn-success">Agregar Usuario</button>
+            </div>
+            <!-- <div class="col-md-6">
+                <button class="btn btn-primary" id="btnhistoriaprestamo">Historial de prestamos</button>
+            </div> -->
+        </div>
+        <br>
+
+        <div class="active-filters" *ngIf="selectedTipoUsers !== 'all' || selectedEstadoUsers !== 'all' || searchNombre.trim() || searchEmail.trim()">
+            <span class="filter-info">
+                Mostrando {{totalFilteredUsers}} usuarios
+            </span>
+            <button class="clear-filters-btn" (click)="selectedTipoUsers ='all'; selectedEstadoUsers = 'all'; searchNombre=''; searchEmail=''; applyFilters()">Limpiar
+                Filtros</button>
+        </div>
+    </div>
+
+    <div class="products-grid">
+        <app-user-card *ngFor="let user of filteredUsers"
+            [user]="user"></app-user-card>
+    </div>
+
+    <div *ngIf="filteredUsers.length === 0" class="empty-state">
+        <div class="empty-icon" >X</div>
+        <h3>No hay usuarios</h3>
+        <!-- *ngIf="selectedGeneros !== 'all' || searchTitulo.trim() || searchAutor.trim()" -->
+        <button
+
+         class="clear-filters-btn"
+         (click)="selectedTipoUsers='all'; searchNombre=''; searchEmail=''; applyFilters();"
+        >
+          Limpiar Filtros
+        </button>
+    </div>
+
+</div>
